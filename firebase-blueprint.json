@@ -1,0 +1,194 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account metadata with PII strictly restricted to the owner and verified admins.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "isAgeConfirmed": { "type": "boolean" },
+        "languagePref": { "type": "string", "maxLength": 24 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "isAgeConfirmed", "updatedAt"]
+    },
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Approved non-PII public profile display fields for Indian language and regional matchmaking.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "motherTongueDisplay": { "type": "string", "maxLength": 80 },
+        "languagesDisplay": { "type": "array", "description": "Up to 20 display language labels" },
+        "state": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "district": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "motherTongueDisplay", "languagesDisplay", "state", "city", "updatedAt"]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Private language and matchmaking filter preferences owned by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "motherTongue": { "type": "string", "maxLength": 64 },
+        "languagesSpoken": { "type": "array" },
+        "preferredMatchingLanguages": { "type": "array" },
+        "nativeLanguageOnly": { "type": "boolean" },
+        "sameLanguagePriority": { "type": "boolean" },
+        "crossStateMatching": { "type": "boolean" },
+        "internationalMatching": { "type": "boolean" },
+        "interfaceLanguage": { "type": "string", "maxLength": 24 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid",
+        "motherTongue",
+        "languagesSpoken",
+        "preferredMatchingLanguages",
+        "nativeLanguageOnly",
+        "sameLanguagePriority",
+        "crossStateMatching",
+        "internationalMatching",
+        "updatedAt"
+      ]
+    },
+    "LikeRecord": {
+      "title": "LikeRecord",
+      "description": "Directed user interest record.",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string", "maxLength": 128 },
+        "toUid": { "type": "string", "maxLength": 128 },
+        "isSuperSpark": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "toUid", "isSuperSpark", "createdAt"]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Mutual match record between two consenting users.",
+      "type": "object",
+      "properties": {
+        "userAUid": { "type": "string", "maxLength": 128 },
+        "userBUid": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "unmatched"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userAUid", "userBUid", "status", "createdAt", "updatedAt"]
+    },
+    "ConversationRecord": {
+      "title": "ConversationRecord",
+      "description": "1-on-1 conversation linked to a mutual match.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string", "maxLength": 128 },
+        "userAUid": { "type": "string", "maxLength": 128 },
+        "userBUid": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "closed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "userAUid", "userBUid", "status", "updatedAt"]
+    },
+    "ChatMessageRecord": {
+      "title": "ChatMessageRecord",
+      "description": "Message inside a matched conversation.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "content": { "type": "string", "maxLength": 2000 },
+        "messageType": { "type": "string", "enum": ["text", "voice", "image", "coffee_invite", "sticker"] },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "content", "messageType", "isRead", "createdAt"]
+    },
+    "NotificationRecord": {
+      "title": "NotificationRecord",
+      "description": "Private user notification.",
+      "type": "object",
+      "properties": {
+        "userUid": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 500 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userUid", "type", "title", "body", "isRead", "createdAt"]
+    },
+    "ReportRecord": {
+      "title": "ReportRecord",
+      "description": "Safety report submitted by an authenticated user for admin review.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string", "maxLength": 128 },
+        "reportedUid": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["harassment", "scam", "impersonation", "underage", "inappropriate"] },
+        "details": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "reportedUid", "category", "details", "status", "createdAt"]
+    },
+    "BlockRecord": {
+      "title": "BlockRecord",
+      "description": "Private user block entry preventing interaction.",
+      "type": "object",
+      "properties": {
+        "blockerUid": { "type": "string", "maxLength": 128 },
+        "blockedUid": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockerUid", "blockedUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user PII and account settings (owner and verified admins only)."
+    },
+    "/userProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public non-PII language and region profile cards."
+    },
+    "/userPreferences/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Private language and discovery preferences."
+    },
+    "/likes/{likeId}": {
+      "schema": { "$ref": "#/entities/LikeRecord" },
+      "description": "Directed interest records."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Mutual matches between consenting users."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/ConversationRecord" },
+      "description": "Conversation metadata between matched participants."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessageRecord" },
+      "description": "Chat messages scoped strictly to conversation participants."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationRecord" },
+      "description": "Private in-app notifications."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ReportRecord" },
+      "description": "Moderation reports visible only to reporter and admins."
+    },
+    "/blocks/{blockId}": {
+      "schema": { "$ref": "#/entities/BlockRecord" },
+      "description": "Private block records owned by the blocking user."
+    }
+  }
+}

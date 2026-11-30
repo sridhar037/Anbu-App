@@ -1,0 +1,6 @@
+{
+  "name": "ANBU (அன்பு) — Tamil Dating & Meaningful Matchmaking",
+  "description": "Next-generation Tamil-first dating platform with AnbuMatch AI™, cultural preferences, real-time messaging, voice vibes, and privacy-first safety.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="anbuIconBg" x1="48" y1="32" x2="464" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#240047" />
+      <stop offset="52%" stop-color="#8500B9" />
+      <stop offset="100%" stop-color="#FF2D8D" />
+    </linearGradient>
+    <linearGradient id="anbuIconHeart" x1="110" y1="110" x2="405" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#27B8FF" />
+      <stop offset="52%" stop-color="#8500B9" />
+      <stop offset="100%" stop-color="#FF2D8D" />
+    </linearGradient>
+    <radialGradient id="anbuIconGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 130) rotate(45) scale(360)">
+      <stop offset="0%" stop-color="#27B8FF" stop-opacity="0.45" />
+      <stop offset="65%" stop-color="#8500B9" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#anbuIconBg)" />
+  <rect width="512" height="512" rx="116" fill="url(#anbuIconGlow)" />
+  <rect x="10" y="10" width="492" height="492" rx="108" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="4" />
+  <path d="M256 424C256 424 88 320 88 202C88 142 134 100 190 100C224 100 245 118 256 140C267 118 288 100 322 100C378 100 424 142 424 202C424 320 256 424 256 424Z" fill="#FFFFFF" fill-opacity="0.96" />
+  <path d="M256 402C256 402 108 308 108 204C108 154 146 118 192 118C222 118 242 134 256 156C270 134 290 118 320 118C366 118 404 154 404 204C404 308 256 402 256 402Z" fill="url(#anbuIconHeart)" />
+  <g fill="#FFFFFF">
+    <circle cx="192" cy="212" r="28" />
+    <path d="M138 300C144 264 169 246 198 246C221 246 239 262 246 286C249 298 244 334 234 366C187 346 156 322 138 300Z" />
+  </g>
+  <g fill="#FFFFFF" fill-opacity="0.94">
+    <circle cx="320" cy="212" r="28" />
+    <path d="M374 300C368 264 343 246 314 246C291 246 273 262 266 286C263 298 268 334 278 366C325 346 356 322 374 300Z" />
+  </g>
+  <path d="M214 254C232 244 280 244 298 254" stroke="#27B8FF" stroke-width="7" stroke-linecap="round" stroke-opacity="0.85" />
+  <path d="M256 196C256 196 226 174 226 153C226 141 236 132 247 132C252 132 255 135 256 138C257 135 260 132 265 132C276 132 286 141 286 153C286 174 256 196 256 196Z" fill="#FF2D8D" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" />
+</svg>
